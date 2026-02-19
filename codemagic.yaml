@@ -1,0 +1,32 @@
+workflows:
+  android-workflow:
+    name: Android Workflow
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      vars:
+        FLUTTER_PROJECT_PATH: app
+    scripts:
+      - name: Get dependencies
+        script: |
+          cd $FLUTTER_PROJECT_PATH
+          flutter pub get
+      - name: Analyze
+        script: |
+          cd $FLUTTER_PROJECT_PATH
+          flutter analyze
+      - name: Run tests
+        script: |
+          cd $FLUTTER_PROJECT_PATH
+          flutter test
+      - name: Build APK
+        script: |
+          cd $FLUTTER_PROJECT_PATH
+          flutter build apk --release
+      - name: Build AAB
+        script: |
+          cd $FLUTTER_PROJECT_PATH
+          flutter build appbundle --release
+    artifacts:
+      - app/build/app/outputs/flutter-apk/app-release.apk
+      - app/build/app/outputs/bundle/release/app-release.aab
